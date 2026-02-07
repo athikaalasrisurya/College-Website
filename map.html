@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map - College Fest</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-logo">🎓</div>
+        <h1 class="header-title">College Fest</h1>
+        <p class="header-subtitle">Campus Map</p>
+    </header>
+
+    <div class="container">
+        <!-- Map Filters -->
+        <div class="map-controls">
+            <button class="map-filter active" data-filter="all">All</button>
+            <button class="map-filter" data-filter="day1">Day 1</button>
+            <button class="map-filter" data-filter="day2">Day 2</button>
+        </div>
+
+        <!-- Map Container -->
+        <div class="map-container">
+            <div id="mapWrapper" style="overflow: hidden; border-radius: 8px;">
+                <img src="assets/images/campus-map.svg" alt="Campus Map" class="map-image" id="mapImage" style="width: 100%; height: auto; cursor: move;">
+            </div>
+            
+            <!-- Zoom Controls -->
+            <div style="display: flex; gap: 8px; margin-top: 16px; justify-content: center;">
+                <button class="btn btn-secondary" id="zoomIn" style="padding: 8px 16px;">➕ Zoom In</button>
+                <button class="btn btn-secondary" id="zoomOut" style="padding: 8px 16px;">➖ Zoom Out</button>
+                <button class="btn btn-secondary" id="resetZoom" style="padding: 8px 16px;">🔄 Reset</button>
+            </div>
+        </div>
+
+        <!-- Map Legend -->
+        <div class="map-legend">
+            <h3 class="legend-title">Map Legend</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #4B6BFB;"></div>
+                    <span>Main Stage</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #A855F7;"></div>
+                    <span>Auditorium</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #00F5D4;"></div>
+                    <span>Food Stalls</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FF6B6B;"></div>
+                    <span>Registration Desk</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #4ECDC4;"></div>
+                    <span>Prize Counter</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FFE66D;"></div>
+                    <span>DJ Area</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #95E1D3;"></div>
+                    <span>Parking</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #F38181;"></div>
+                    <span>Help Desk</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="events.html" class="nav-item">
+            <span class="nav-icon">📅</span>
+            <span>Events</span>
+        </a>
+        <a href="map.html" class="nav-item active">
+            <span class="nav-icon">🗺️</span>
+            <span>Map</span>
+        </a>
+        <a href="help.html" class="nav-item">
+            <span class="nav-icon">🆘</span>
+            <span>Help</span>
+        </a>
+    </nav>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Map zoom functionality
+        let currentZoom = 1;
+        const mapImage = document.getElementById('mapImage');
+        const mapWrapper = document.getElementById('mapWrapper');
+        const zoomInBtn = document.getElementById('zoomIn');
+        const zoomOutBtn = document.getElementById('zoomOut');
+        const resetZoomBtn = document.getElementById('resetZoom');
+
+        zoomInBtn.addEventListener('click', () => {
+            if (currentZoom < 3) {
+                currentZoom += 0.2;
+                mapImage.style.transform = `scale(${currentZoom})`;
+                mapImage.style.transformOrigin = 'center center';
+            }
+        });
+
+        zoomOutBtn.addEventListener('click', () => {
+            if (currentZoom > 0.5) {
+                currentZoom -= 0.2;
+                mapImage.style.transform = `scale(${currentZoom})`;
+                mapImage.style.transformOrigin = 'center center';
+            }
+        });
+
+        resetZoomBtn.addEventListener('click', () => {
+            currentZoom = 1;
+            mapImage.style.transform = 'scale(1)';
+        });
+
+        // Map filter functionality
+        document.querySelectorAll('.map-filter').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.map-filter').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.dataset.filter;
+                // Filter logic could be added here if needed
+            });
+        });
+    </script>
+</body>
+</html>

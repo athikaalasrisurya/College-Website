@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Fest - Participant Help Desk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-logo">🎓</div>
+        <h1 class="header-title">College Fest</h1>
+        <p class="header-subtitle">Participant Help Desk</p>
+    </header>
+
+    <div class="container">
+        <!-- Day Toggle -->
+        <div class="day-toggle">
+            <button class="day-btn active" data-day="1">Day 1</button>
+            <button class="day-btn" data-day="2">Day 2</button>
+        </div>
+
+        <!-- Announcement Ticker -->
+        <div class="announcement-ticker">
+            <div class="ticker-content">
+                <span class="ticker-icon">📢</span>
+                <span>Welcome to College Fest! Check the events page for all activities. Registration desk is open at the main entrance.</span>
+            </div>
+        </div>
+
+        <!-- Highlights Section -->
+        <section class="highlights-section">
+            <h2 class="section-title">Today's Highlights</h2>
+            <div class="highlight-card">
+                <h3>Grand Opening Ceremony</h3>
+                <p>Join us for the spectacular opening ceremony featuring special performances and guest speakers.</p>
+            </div>
+            <div class="highlight-card">
+                <h3>DJ Night</h3>
+                <p>End the day with an electrifying DJ performance at the main stage.</p>
+            </div>
+        </section>
+
+        <!-- Category Grid -->
+        <section>
+            <h2 class="section-title">Event Categories</h2>
+            <div class="category-grid">
+                <a href="events.html?category=cultural" class="category-card">
+                    <div class="category-card-icon">🎭</div>
+                    <div class="category-card-title">Cultural</div>
+                </a>
+                <a href="events.html?category=technical" class="category-card">
+                    <div class="category-card-icon">💻</div>
+                    <div class="category-card-title">Technical</div>
+                </a>
+                <a href="events.html?category=food" class="category-card">
+                    <div class="category-card-icon">🍕</div>
+                    <div class="category-card-title">Food & Entertainment</div>
+                </a>
+                <a href="events.html?category=treasure" class="category-card">
+                    <div class="category-card-icon">🗺️</div>
+                    <div class="category-card-title">Treasure Hunt</div>
+                </a>
+                <a href="events.html?category=lottery" class="category-card">
+                    <div class="category-card-icon">🎲</div>
+                    <div class="category-card-title">Lottery/Tambola</div>
+                </a>
+                <a href="events.html?category=dj" class="category-card">
+                    <div class="category-card-icon">🎵</div>
+                    <div class="category-card-title">DJ Night</div>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Floating Quick Buttons -->
+    <div class="floating-buttons">
+        <button class="floating-btn" onclick="alert('Search functionality - Coming soon!')" title="Search">🔍</button>
+        <a href="map.html" class="floating-btn" title="Map">🗺️</a>
+        <button class="floating-btn" onclick="window.open('https://forms.google.com', '_blank')" title="Register">📝</button>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="events.html" class="nav-item">
+            <span class="nav-icon">📅</span>
+            <span>Events</span>
+        </a>
+        <a href="map.html" class="nav-item">
+            <span class="nav-icon">🗺️</span>
+            <span>Map</span>
+        </a>
+        <a href="help.html" class="nav-item">
+            <span class="nav-icon">🆘</span>
+            <span>Help</span>
+        </a>
+    </nav>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

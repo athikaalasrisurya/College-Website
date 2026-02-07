@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - College Fest</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-logo">🎓</div>
+        <h1 class="header-title">College Fest</h1>
+        <p class="header-subtitle">Event Details</p>
+    </header>
+
+    <div class="container">
+        <div id="eventDetails">
+            <!-- Event Name -->
+            <h1 id="eventName" class="text-center mb-lg"></h1>
+            
+            <!-- Category Badge -->
+            <div class="text-center mb-md">
+                <span class="badge badge-category" id="categoryBadge"></span>
+            </div>
+
+            <!-- Venue Card -->
+            <div class="card mb-md">
+                <div class="card-header">
+                    <div class="card-icon">📍</div>
+                    <div>
+                        <h3 class="card-title">Venue</h3>
+                        <p class="card-description" id="venueName"></p>
+                    </div>
+                </div>
+                <a href="map.html" class="btn btn-primary btn-full">View on Map</a>
+            </div>
+
+            <!-- Guidelines Card -->
+            <div class="card mb-md">
+                <div class="card-header">
+                    <div class="card-icon">📋</div>
+                    <div>
+                        <h3 class="card-title">Guidelines & Rules</h3>
+                    </div>
+                </div>
+                <div class="accordion-body">
+                    <ul id="guidelinesList">
+                        <li>Participants must arrive on time</li>
+                        <li>Follow all safety protocols</li>
+                        <li>Respect fellow participants and judges</li>
+                        <li>No use of prohibited materials</li>
+                        <li>Maintain discipline throughout the event</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contact/Support Card -->
+            <div class="card mb-md">
+                <div class="card-header">
+                    <div class="card-icon">📞</div>
+                    <div>
+                        <h3 class="card-title">Contact & Support</h3>
+                    </div>
+                </div>
+                <div class="accordion-body">
+                    <p><strong>Committee:</strong> <span id="committeeName"></span></p>
+                    <p><strong>Help Desk:</strong> Main Entrance</p>
+                    <p><strong>Email:</strong> helpdesk@collegefest.edu</p>
+                    <p><strong>Phone:</strong> +91 XXX XXX XXXX</p>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <a href="events.html" class="btn btn-secondary btn-full">← Back to Events</a>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="events.html" class="nav-item active">
+            <span class="nav-icon">📅</span>
+            <span>Events</span>
+        </a>
+        <a href="map.html" class="nav-item">
+            <span class="nav-icon">🗺️</span>
+            <span>Map</span>
+        </a>
+        <a href="help.html" class="nav-item">
+            <span class="nav-icon">🆘</span>
+            <span>Help</span>
+        </a>
+    </nav>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Get event details from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const eventName = urlParams.get('name') || 'Event Name';
+        const category = urlParams.get('category') || 'cultural';
+        const committee = urlParams.get('committee') || 'Event Committee';
+        const venue = urlParams.get('venue') || 'Main Stage';
+
+        const categoryNames = {
+            cultural: "Cultural",
+            technical: "Technical",
+            food: "Food & Entertainment",
+            treasure: "Treasure Hunt",
+            lottery: "Lottery/Tambola",
+            dj: "DJ Night"
+        };
+
+        // Populate event details
+        document.getElementById('eventName').textContent = eventName;
+        document.getElementById('categoryBadge').textContent = categoryNames[category] || category;
+        document.getElementById('venueName').textContent = venue;
+        document.getElementById('committeeName').textContent = committee;
+    </script>
+</body>
+</html>

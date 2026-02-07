@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - College Fest</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-logo">🎓</div>
+        <h1 class="header-title">College Fest</h1>
+        <p class="header-subtitle">All Events</p>
+    </header>
+
+    <div class="container">
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" placeholder="Search events..." id="searchInput">
+        </div>
+
+        <!-- Category Cards -->
+        <div id="categoryView">
+            <h2 class="section-title">Browse by Category</h2>
+            
+            <a href="events.html?category=cultural" class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎭</div>
+                    <div>
+                        <h3 class="card-title">Cultural Events</h3>
+                        <p class="card-description">Dance, music, drama, and artistic performances</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="events.html?category=technical" class="card">
+                <div class="card-header">
+                    <div class="card-icon">💻</div>
+                    <div>
+                        <h3 class="card-title">Technical Events</h3>
+                        <p class="card-description">Coding competitions, robotics, and tech challenges</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="events.html?category=food" class="card">
+                <div class="card-header">
+                    <div class="card-icon">🍕</div>
+                    <div>
+                        <h3 class="card-title">Food & Entertainment</h3>
+                        <p class="card-description">Food stalls, games, and fun activities</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="events.html?category=treasure" class="card">
+                <div class="card-header">
+                    <div class="card-icon">🗺️</div>
+                    <div>
+                        <h3 class="card-title">Treasure Hunt</h3>
+                        <p class="card-description">Adventure and mystery challenges across campus</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="events.html?category=lottery" class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎲</div>
+                    <div>
+                        <h3 class="card-title">Lottery/Tambola</h3>
+                        <p class="card-description">Try your luck and win exciting prizes</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="events.html?category=dj" class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎵</div>
+                    <div>
+                        <h3 class="card-title">DJ Night</h3>
+                        <p class="card-description">Dance the night away with electrifying beats</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Event List (shown when category selected) -->
+        <div id="eventListView" class="hidden">
+            <button class="btn btn-secondary" onclick="window.location.href='events.html'">← Back to Categories</button>
+            <h2 class="section-title" id="categoryTitle"></h2>
+            <div class="event-list" id="eventList"></div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="events.html" class="nav-item active">
+            <span class="nav-icon">📅</span>
+            <span>Events</span>
+        </a>
+        <a href="map.html" class="nav-item">
+            <span class="nav-icon">🗺️</span>
+            <span>Map</span>
+        </a>
+        <a href="help.html" class="nav-item">
+            <span class="nav-icon">🆘</span>
+            <span>Help</span>
+        </a>
+    </nav>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Event data
+        const eventsData = {
+            cultural: [
+                { id: 1, name: "Dance Competition", committee: "Cultural Committee", venue: "Main Stage" },
+                { id: 2, name: "Singing Contest", committee: "Music Club", venue: "Auditorium" },
+                { id: 3, name: "Drama Performance", committee: "Drama Society", venue: "Main Stage" },
+                { id: 4, name: "Fashion Show", committee: "Cultural Committee", venue: "Main Stage" }
+            ],
+            technical: [
+                { id: 5, name: "Coding Hackathon", committee: "Tech Club", venue: "Computer Lab" },
+                { id: 6, name: "Robotics Challenge", committee: "Robotics Club", venue: "Tech Hall" },
+                { id: 7, name: "App Development", committee: "Tech Club", venue: "Computer Lab" },
+                { id: 8, name: "AI Workshop", committee: "Tech Club", venue: "Tech Hall" }
+            ],
+            food: [
+                { id: 9, name: "Food Stalls", committee: "Food Committee", venue: "Food Court" },
+                { id: 10, name: "Cooking Competition", committee: "Food Committee", venue: "Food Court" },
+                { id: 11, name: "Food Games", committee: "Entertainment Team", venue: "Food Court" }
+            ],
+            treasure: [
+                { id: 12, name: "Campus Treasure Hunt", committee: "Adventure Club", venue: "Campus Wide" },
+                { id: 13, name: "Riddle Challenge", committee: "Adventure Club", venue: "Campus Wide" }
+            ],
+            lottery: [
+                { id: 14, name: "Tambola Game", committee: "Entertainment Team", venue: "Auditorium" },
+                { id: 15, name: "Lucky Draw", committee: "Entertainment Team", venue: "Main Stage" }
+            ],
+            dj: [
+                { id: 16, name: "DJ Night", committee: "Entertainment Team", venue: "Main Stage" }
+            ]
+        };
+
+        const categoryNames = {
+            cultural: "Cultural Events",
+            technical: "Technical Events",
+            food: "Food & Entertainment",
+            treasure: "Treasure Hunt",
+            lottery: "Lottery/Tambola",
+            dj: "DJ Night"
+        };
+
+        // Check URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category');
+
+        if (category && eventsData[category]) {
+            document.getElementById('categoryView').classList.add('hidden');
+            document.getElementById('eventListView').classList.remove('hidden');
+            document.getElementById('categoryTitle').textContent = categoryNames[category];
+            
+            const eventList = document.getElementById('eventList');
+            eventsData[category].forEach(event => {
+                const eventCard = document.createElement('div');
+                eventCard.className = 'event-card';
+                eventCard.innerHTML = `
+                    <div class="event-card-header">
+                        <div>
+                            <div class="event-name">${event.name}</div>
+                            <div class="event-meta">
+                                <span class="badge badge-committee">${event.committee}</span>
+                                <span class="badge badge-venue">${event.venue}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="event-details.html?id=${event.id}&name=${encodeURIComponent(event.name)}&category=${category}&committee=${encodeURIComponent(event.committee)}&venue=${encodeURIComponent(event.venue)}" class="btn btn-primary btn-full">View Details</a>
+                `;
+                eventList.appendChild(eventCard);
+            });
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            if (searchTerm.length > 0) {
+                // Simple search - could be enhanced
+                const allEvents = Object.values(eventsData).flat();
+                const filtered = allEvents.filter(event => 
+                    event.name.toLowerCase().includes(searchTerm) ||
+                    event.committee.toLowerCase().includes(searchTerm) ||
+                    event.venue.toLowerCase().includes(searchTerm)
+                );
+                // Could show search results here
+            }
+        });
+    </script>
+</body>
+</html>
